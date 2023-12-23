@@ -8,3 +8,9 @@ name: Reusable Workflow
 on:
   workflow_call:
 ```
+- To call the reusable workflow you have to make use of 'use' keyword.
+```
+jobs:
+  calling-a-reusable-wf:
+    uses: github-actions-course/workflows/.github/workflows/reusable.yaml@main
+```
