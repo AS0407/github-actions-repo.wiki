@@ -25,3 +25,33 @@ Note: Nesting reusable workflows can be done till third level only.
 ### Using Docker in GitHub Actions
 -> **Running Jobs in Docker Containers**
 ![image](https://github.com/AS0407/github-actions-repo/assets/90244401/3847bd51-0694-4f6a-af45-874bffa029a1)
+```
+jobs:
+  docker-job:
+    runs-on: ubuntu-latest
+    container:
+      image: node:20.3-alpine3.17 #Node image taken from docker registry- #In case of using container registry use abc.io/owner/image 
+      env:
+        API_URL: some-url.com
+      ports:
+        - 80
+```
+-> **Using Docker Containers in Steps**
+```
+steps:
+      - name: Log Node & OS Versions
+        run: |
+          node -v
+          cat /etc/os-release
+      - name: Log Env
+        run: echo $API_URL
+      - name: Container in a Step
+        uses: docker://node:18.16-alpine3.17 #here, this container will run parallely with the step1 container and will share the same network.
+        with:
+          entrypoint: /usr/local/bin/node
+          args: -p 2+3
+      - name: Log node version
+        uses: docker://node:18.16-alpine3.17
+        with:
+          args: -v
+```
