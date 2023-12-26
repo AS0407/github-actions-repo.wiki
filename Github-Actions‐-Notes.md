@@ -69,3 +69,31 @@ Without the above command, it will give the following error:
 ```
 docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: exec: "./script.sh": permission denied: unknown.
 ```
+-> **Using Service Containers in GitHub Actions**
+link: https://github.com/[github-actions-course/node-js-api](https://github.com/github-actions-course/node-js-api)
+```
+name: Test Api
+on: [push, workflow_dispatch]
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    services:
+      app:
+        image: alialaa17/simple-node-api
+        ports:
+          - 3001:3000
+        env:
+          MONGO_HOSTNAME: mongo
+      mongo:
+        image: mongo
+        ports:
+          - 27017:27017
+    steps:
+      - name: Dump Services Context
+        run: echo '${{ toJson(job.services) }}'
+      - name: Post a user
+        run: 'curl -X POST http://localhost:3001/api/users -H ''Content-Type: application/json'' -d ''{"username": "hello","address": "dwded"}'''
+      - name: Get Users
+        run: curl http://localhost:3001/api/users
+```
