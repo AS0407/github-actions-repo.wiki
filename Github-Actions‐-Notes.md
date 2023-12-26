@@ -90,6 +90,10 @@ jobs:
         ports:
           - 27017:27017
     steps:
+      - name: Install curl
+        run: |
+          apt-get -y update
+          apt-get -y install curl
       - name: Dump Services Context
         run: echo '${{ toJson(job.services) }}'
       - name: Post a user
