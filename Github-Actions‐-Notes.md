@@ -46,7 +46,7 @@ steps:
       - name: Log Env
         run: echo $API_URL
       - name: Container in a Step
-        uses: docker://node:18.16-alpine3.17 #here, this container will run parallely with the step1 container and will share the same network.
+        uses: docker://node:18.16-alpine3.17 #here, this container will run parallelly with the step1 container and will share the same network.
         with:
           entrypoint: /usr/local/bin/node
           args: -p 2+3
@@ -54,4 +54,18 @@ steps:
         uses: docker://node:18.16-alpine3.17
         with:
           args: -v
+```
+-> **Creating a Custom Docker Entrypoint Script**
+```
+- uses: actions/checkout@v3
+      - name: Run a bash script
+        uses: docker://node:18.16-alpine3.17
+        with:
+          entrypoint: ./script.sh #here .sh file is where you have the set of commands
+          args: "Some string"
+```
+NOTE: Before running, you have to mark this script file as an executable file. That can be done with command: git add --chmod=+x script.sh
+Without the above command, it will give the following error: 
+```
+docker: Error response from daemon: failed to create task for container: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: exec: "./script.sh": permission denied: unknown.
 ```
