@@ -163,3 +163,5 @@ jobs:
 - Must be written in JavaScript.
 
 **->Composite Actions** : - These are actions that simply combine multiple workflow steps within one action. So for example, in a workflow, we can have multiple steps, of course, as we know. If we have multiple steps that we are reusing a lot in our workflows, we can bundle these into one action and reference this action only in one step instead of having to write multiple steps.
+
+NOTE: GitHub Actions Toolkit: https://github.com/actions/toolkit
