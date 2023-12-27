@@ -146,3 +146,20 @@ jobs:
           tags: ${{ steps.metadata.outputs.tags }}
           labels: ${{ steps.metadata.outputs.labels }}
 ```
+
+### Actions Overview
+- We can write our actions in three ways:- 1. Docker Actions 2. JavaScript Actions 3. Composite Actions
+
+**->Docker Actions** : - Going to run in a Docker container. Therefore, we don't have to worry about the environment, the dependencies, and the tools that our action depends on.
+- Stable environment
+- Can be written in any language
+- Only run on Linux runners
+- Not the fastest
+
+**->JavaScript Actions** : - Run directly on the runner machine
+- Faster than Docker Actions
+- Run on Linux, macOS and Windows runners.
+- No control over environment.
+- Must be written in JavaScript.
+
+**->Composite Actions** : - These are actions that simply combine multiple workflow steps within one action. So for example, in a workflow, we can have multiple steps, of course, as we know. If we have multiple steps that we are reusing a lot in our workflows, we can bundle these into one action and reference this action only in one step instead of having to write multiple steps.
